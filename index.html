@@ -1,20 +1,438 @@
-GRANT SELECT, UPDATE ON TABLE public.lost_found TO anon, authenticated;
 
-DROP POLICY IF EXISTS "Allow public read lost found"
-ON public.lost_found;
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ของหายได้คืน ♡</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
 
-CREATE POLICY "Allow public read lost found"
-ON public.lost_found
-FOR SELECT
-TO anon, authenticated
-USING (true);
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:'Kanit',sans-serif;
+ background:#fff7fa;color:#594650
+}
+header{
+ background:linear-gradient(135deg,#f8c9dc,#fce4ed);
+ text-align:center;padding:30px 15px;border-radius:0 0 30px 30px
+}
+header h1{color:#a94e77;margin:0;font-size:30px}
+header p{color:#a66b85;margin:5px 0 0}
+.container{max-width:1100px;margin:25px auto;padding:0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat,.panel{
+ background:white;border-radius:18px;padding:17px;
+ box-shadow:0 3px 12px #efdce4
+}
+.stat{text-align:center}
+.stat strong{display:block;font-size:25px;color:#bd7092}
+.stat span{font-size:13px}
+h2{color:#b45e82;margin-top:0;font-size:21px}
+label{font-size:14px;color:#916276}
+input,textarea,select{
+ width:100%;padding:11px;margin:7px 0 13px;
+ border:1px solid #efd1df;border-radius:11px;
+ font-family:inherit;font-size:14px;background:#fffafd;color:#594650
+}
+textarea{min-height:70px;resize:vertical}
+button{
+ border:0;border-radius:10px;padding:9px 13px;
+ font-family:inherit;cursor:pointer;font-size:13px
+}
+.primary{background:#d989ac;color:white;width:100%;padding:13px;font-size:15px}
+.edit{background:#e9dafa;color:#76579b}
+.delete{background:#ffe0e6;color:#b84f68}
+.cancel{background:#eee;color:#666;width:100%;margin-top:8px}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-row input{flex:2;min-width:180px}
+.search-row select{flex:1;min-width:140px}
+.table-wrap{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:850px;background:white}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #f3e3eb;font-size:13px;vertical-align:middle}
+th{background:#fceaf1;color:#a94e77;white-space:nowrap}
+tbody tr:hover{background:#fffafd}
+.rank{text-align:center;font-weight:600;color:#b45e82}
+.item-name{font-weight:600;color:#a94e77}
+.item-image{width:65px;height:60px;object-fit:cover;border-radius:9px}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;white-space:nowrap}
+.searching{background:#fff0c9;color:#9b7628}
+.found{background:#dff3e6;color:#42845a}
+.returned{background:#e9e0f8;color:#7955a1}
+.action-buttons{display:flex;gap:6px}
+.action-buttons button{white-space:nowrap}
+.empty{text-align:center;color:#b58b9e;padding:30px}
+#message{text-align:center;margin:12px 0;font-size:14px;overflow-wrap:anywhere}
+.small{font-size:12px;color:#aa8b9a}
+@media(max-width:500px){
+ header h1{font-size:25px}
+ .stats{gap:7px}
+ .stat{padding:12px 4px}
+ .stat strong{font-size:21px}
+}
+</style>
+</head>
 
-DROP POLICY IF EXISTS "Allow public update lost found"
-ON public.lost_found;
+<body>
+<header>
+ <h1>♡ ของหายได้คืน ♡</h1>
+ <p>ตามหาของหาย ส่งคืนความสุข</p>
+</header>
 
-CREATE POLICY "Allow public update lost found"
-ON public.lost_found
-FOR UPDATE
-TO anon, authenticated
-USING (true)
-WITH CHECK (true);
+<div class="container">
+
+ <div class="stats">
+  <div class="stat"><strong id="total">0</strong><span>รายการทั้งหมด</span></div>
+  <div class="stat"><strong id="searchingCount">0</strong><span>กำลังตามหา</span></div>
+  <div class="stat"><strong id="returnedCount">0</strong><span>คืนแล้ว</span></div>
+ </div>
+
+ <div class="panel">
+  <h2 id="formTitle">♡ แจ้งของหาย / แจ้งพบของ</h2>
+
+  <form id="itemForm">
+   <input type="hidden" id="editId">
+
+   <label>ชื่อสิ่งของ</label>
+   <input id="item_name" required placeholder="เช่น กระเป๋าสตางค์">
+
+   <label>รายละเอียดสิ่งของ</label>
+   <textarea id="description" placeholder="บอกรายละเอียดของสิ่งของ"></textarea>
+
+   <label>ชื่อเจ้าของ / ผู้แจ้งของหาย</label>
+   <input id="owner_name" placeholder="ชื่อผู้ทำของหาย">
+
+   <label>ชื่อผู้พบสิ่งของ</label>
+   <input id="finder_name" placeholder="ชื่อผู้พบสิ่งของ">
+
+   <label>ลิงก์รูปของที่หาย (ไม่บังคับ)</label>
+   <input id="lost_image" type="url" placeholder="https://...">
+
+   <label>ลิงก์รูปของที่พบ (ไม่บังคับ)</label>
+   <input id="found_image" type="url" placeholder="https://...">
+
+   <label>สถานะ</label>
+   <select id="status">
+    <option value="searching">กำลังตามหา</option>
+    <option value="found">พบของแล้ว</option>
+    <option value="returned">คืนเจ้าของแล้ว</option>
+   </select>
+
+   <button class="primary" type="submit" id="submitBtn">+ ส่งข้อมูล</button>
+   <button class="cancel" type="button" id="cancelBtn" hidden>ยกเลิกการแก้ไข</button>
+  </form>
+  <div id="message"></div>
+ </div>
+
+ <div class="panel">
+  <h2>♡ รายการแจ้งของหายและพบของทั้งหมด</h2>
+
+  <div class="search-row">
+   <input id="search" placeholder="ค้นหาชื่อสิ่งของหรือชื่อผู้แจ้ง...">
+   <select id="filter">
+    <option value="">ทุกสถานะ</option>
+    <option value="searching">กำลังตามหา</option>
+    <option value="found">พบของแล้ว</option>
+    <option value="returned">คืนเจ้าของแล้ว</option>
+   </select>
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>อันดับ</th>
+      <th>รูป</th>
+      <th>ชื่อสิ่งของ</th>
+      <th>รายละเอียด</th>
+      <th>ชื่อเจ้าของ</th>
+      <th>ชื่อผู้พบ</th>
+      <th>วันที่แจ้ง</th>
+      <th>สถานะ</th>
+      <th>จัดการ</th>
+     </tr>
+    </thead>
+    <tbody id="items">
+     <tr><td colspan="9" class="empty">กำลังโหลดข้อมูล...</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="small">รายการจะแสดงจากข้อมูลที่บันทึกไว้ใน Supabase</p>
+ </div>
+</div>
+
+<script>
+const SUPABASE_URL='https://dqizwdqurajfumsajtuo.supabase.co';
+const SUPABASE_KEY='sb_publishable_j9uFjcBfiQ_OBVIiV3pUZA_LTJr9wAH';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let allItems=[];
+const form=document.getElementById('itemForm');
+const itemsBody=document.getElementById('items');
+const message=document.getElementById('message');
+
+const statusText={
+ searching:'กำลังตามหา',
+ found:'พบของแล้ว',
+ returned:'คืนเจ้าของแล้ว'
+};
+
+function escapeHTML(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+function safeImage(value){
+ try{
+  const u=new URL(value);
+  return ['http:','https:'].includes(u.protocol)?u.href:'';
+ }catch{return '';}
+}
+
+function showMessage(text,color='#b45e82'){
+ message.textContent=text;
+ message.style.color=color;
+}
+
+function formatDate(value){
+ if(!value)return '-';
+ const d=new Date(value);
+ if(Number.isNaN(d.getTime()))return '-';
+ return d.toLocaleDateString('th-TH',{
+  year:'numeric',month:'short',day:'numeric'
+ });
+}
+
+// โหลดข้อมูลทั้งหมด
+async function loadItems(){
+ itemsBody.innerHTML='<tr><td colspan="9" class="empty">กำลังโหลดข้อมูล...</td></tr>';
+
+ const {data,error}=await db
+  .from('lost_found')
+  .select('*');
+
+ if(error){
+  itemsBody.innerHTML='<tr><td colspan="9" class="empty">โหลดข้อมูลไม่สำเร็จ</td></tr>';
+  showMessage('โหลดข้อมูลไม่สำเร็จ: '+error.message,'red');
+  return;
+ }
+
+ allItems=data||[];
+
+ // เรียงรายการใหม่ไว้ด้านบน ถ้ามี created_at
+ allItems.sort((a,b)=>{
+  const da=a.created_at?new Date(a.created_at).getTime():0;
+  const dbb=b.created_at?new Date(b.created_at).getTime():0;
+  return dbb-da;
+ });
+
+ updateStats();
+ renderItems();
+}
+
+// ตัวเลขสรุป
+function updateStats(){
+ document.getElementById('total').textContent=allItems.length;
+ document.getElementById('searchingCount').textContent=
+  allItems.filter(x=>x.status==='searching').length;
+ document.getElementById('returnedCount').textContent=
+  allItems.filter(x=>x.status==='returned').length;
+}
+
+// แสดงข้อมูลในตาราง
+function renderItems(){
+ const keyword=document.getElementById('search').value.toLowerCase().trim();
+ const filter=document.getElementById('filter').value;
+
+ const filtered=allItems.filter(item=>{
+  const text=[
+   item.item_name,item.description,
+   item.owner_name,item.finder_name
+  ].join(' ').toLowerCase();
+
+  return text.includes(keyword)&&(!filter||item.status===filter);
+ });
+
+ if(!filtered.length){
+  itemsBody.innerHTML='<tr><td colspan="9" class="empty">♡ ยังไม่มีรายการที่ตรงกับการค้นหา ♡</td></tr>';
+  return;
+ }
+
+ itemsBody.innerHTML=filtered.map((item,index)=>{
+  const image=safeImage(item.lost_image||item.found_image);
+  const status=item.status||'searching';
+
+  return `
+   <tr>
+    <td class="rank">${index+1}</td>
+    <td>${image
+     ? `<img class="item-image" src="${escapeHTML(image)}" alt="รูปสิ่งของ">`
+     : '<span class="small">ไม่มีรูป</span>'}</td>
+    <td class="item-name">${escapeHTML(item.item_name)}</td>
+    <td>${escapeHTML(item.description||'-')}</td>
+    <td>${escapeHTML(item.owner_name||'-')}</td>
+    <td>${escapeHTML(item.finder_name||'-')}</td>
+    <td>${formatDate(item.created_at)}</td>
+    <td>
+     <select data-status-id="${escapeHTML(item.id)}" aria-label="เปลี่ยนสถานะ">
+      <option value="searching" ${status==='searching'?'selected':''}>กำลังตามหา</option>
+      <option value="found" ${status==='found'?'selected':''}>พบของแล้ว</option>
+      <option value="returned" ${status==='returned'?'selected':''}>คืนเจ้าของแล้ว</option>
+     </select>
+     <span class="status ${escapeHTML(status)}">${statusText[status]||'ไม่ระบุ'}</span>
+    </td>
+    <td>
+     <div class="action-buttons">
+      <button class="edit" data-edit-id="${escapeHTML(item.id)}">✎ แก้ไข</button>
+      <button class="delete" data-delete-id="${escapeHTML(item.id)}">ลบ</button>
+     </div>
+    </td>
+   </tr>`;
+ }).join('');
+}
+
+// เพิ่มหรือแก้ไขข้อมูล
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ const id=document.getElementById('editId').value;
+ const item={
+  item_name:document.getElementById('item_name').value.trim(),
+  description:document.getElementById('description').value.trim(),
+  owner_name:document.getElementById('owner_name').value.trim(),
+  finder_name:document.getElementById('finder_name').value.trim(),
+  lost_image:document.getElementById('lost_image').value.trim(),
+  found_image:document.getElementById('found_image').value.trim(),
+  status:document.getElementById('status').value
+ };
+
+ if(!item.item_name){
+  showMessage('กรุณากรอกชื่อสิ่งของ','red');
+  return;
+ }
+
+ if(item.lost_image&&!safeImage(item.lost_image)){
+  showMessage('ลิงก์รูปของที่หายไม่ถูกต้อง','red');return;
+ }
+ if(item.found_image&&!safeImage(item.found_image)){
+  showMessage('ลิงก์รูปของที่พบไม่ถูกต้อง','red');return;
+ }
+
+ const btn=document.getElementById('submitBtn');
+ btn.disabled=true;
+ btn.textContent='กำลังบันทึก...';
+
+ let result;
+ if(id){
+  result=await db.from('lost_found').update(item).eq('id',id);
+ }else{
+  result=await db.from('lost_found').insert([item]);
+ }
+
+ btn.disabled=false;
+ btn.textContent=id?'บันทึกการแก้ไข':'+ ส่งข้อมูล';
+
+ if(result.error){
+  showMessage('บันทึกไม่สำเร็จ: '+result.error.message,'red');
+  return;
+ }
+
+ showMessage(id?'แก้ไขข้อมูลเรียบร้อย ♡':'เพิ่มรายการเรียบร้อย ♡','green');
+ form.reset();
+ resetForm();
+ await loadItems();
+});
+
+// เปิดข้อมูลเดิมเพื่อแก้ไข
+function editItem(id){
+ const item=allItems.find(x=>String(x.id)===String(id));
+ if(!item)return;
+
+ document.getElementById('editId').value=item.id;
+ document.getElementById('item_name').value=item.item_name||'';
+ document.getElementById('description').value=item.description||'';
+ document.getElementById('owner_name').value=item.owner_name||'';
+ document.getElementById('finder_name').value=item.finder_name||'';
+ document.getElementById('lost_image').value=item.lost_image||'';
+ document.getElementById('found_image').value=item.found_image||'';
+ document.getElementById('status').value=item.status||'searching';
+
+ document.getElementById('formTitle').textContent='♡ แก้ไขรายการ';
+ document.getElementById('submitBtn').textContent='บันทึกการแก้ไข';
+ document.getElementById('cancelBtn').hidden=false;
+
+ document.getElementById('formTitle').scrollIntoView({behavior:'smooth'});
+}
+
+function resetForm(){
+ document.getElementById('editId').value='';
+ document.getElementById('formTitle').textContent='♡ แจ้งของหาย / แจ้งพบของ';
+ document.getElementById('submitBtn').textContent='+ ส่งข้อมูล';
+ document.getElementById('cancelBtn').hidden=true;
+}
+
+document.getElementById('cancelBtn').addEventListener('click',()=>{
+ form.reset();
+ resetForm();
+ showMessage('');
+});
+
+// จัดการปุ่มในตาราง
+itemsBody.addEventListener('click',e=>{
+ const edit=e.target.closest('[data-edit-id]');
+ const del=e.target.closest('[data-delete-id]');
+
+ if(edit)editItem(edit.dataset.editId);
+ if(del)deleteItem(del.dataset.deleteId);
+});
+
+// เปลี่ยนสถานะจากตาราง
+itemsBody.addEventListener('change',e=>{
+ const select=e.target.closest('[data-status-id]');
+ if(select)changeStatus(select.dataset.statusId,select.value);
+});
+
+// ลบรายการ
+async function deleteItem(id){
+ if(!confirm('ต้องการลบรายการนี้ใช่หรือไม่?'))return;
+
+ const {error}=await db.from('lost_found').delete().eq('id',id);
+
+ if(error){
+  showMessage('ลบไม่สำเร็จ: '+error.message,'red');
+  return;
+ }
+
+ showMessage('ลบรายการเรียบร้อย ♡','green');
+ await loadItems();
+}
+
+// บันทึกสถานะ
+async function changeStatus(id,status){
+ const {error}=await db
+  .from('lost_found')
+  .update({status})
+  .eq('id',id);
+
+ if(error){
+  showMessage('เปลี่ยนสถานะไม่สำเร็จ: '+error.message,'red');
+  await loadItems();
+  return;
+ }
+
+ showMessage('เปลี่ยนสถานะเรียบร้อย ♡','green');
+ await loadItems();
+}
+
+// ค้นหาและกรอง
+document.getElementById('search').addEventListener('input',renderItems);
+document.getElementById('filter').addEventListener('change',renderItems);
+
+// เริ่มทำงาน
+loadItems();
+</script>
+</body>
+</html>
