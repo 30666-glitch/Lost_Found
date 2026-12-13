@@ -6,254 +6,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ของหายได้คืน ♡</title>
-
+<title>♡ ของหายได้คืน ♡</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
-
-* {
-    box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    font-family: 'Kanit', sans-serif;
-    background: #fff7fa;
-    color: #594650;
+    margin:0;
+    font-family:'Kanit',sans-serif;
+    background:#fff7fa;
+    color:#594650;
 }
 
 header {
-    background: linear-gradient(135deg, #f8c9dc, #fce4ed);
-    text-align: center;
-    padding: 35px 15px;
-    border-radius: 0 0 35px 35px;
+    background:linear-gradient(135deg,#f8c9dc,#fce4ed);
+    text-align:center;
+    padding:35px 15px;
+    border-radius:0 0 35px 35px;
 }
 
 header h1 {
-    color: #a94e77;
-    margin: 0;
-    font-size: 32px;
+    color:#a94e77;
+    margin:0;
+    font-size:32px;
 }
 
-header p {
-    color: #a66b85;
-    margin: 5px 0 0;
-}
+header p { color:#a66b85; margin:5px 0 0; }
 
 .container {
-    max-width: 1000px;
-    margin: 25px auto;
-    padding: 0 15px;
+    max-width:1000px;
+    margin:25px auto;
+    padding:0 15px;
 }
 
 .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 22px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:22px;
 }
 
 .stat {
-    background: white;
-    padding: 18px 8px;
-    text-align: center;
-    border-radius: 18px;
-    box-shadow: 0 3px 12px #e9cbd7;
+    background:white;
+    padding:18px 8px;
+    text-align:center;
+    border-radius:18px;
+    box-shadow:0 3px 12px #e9cbd7;
 }
 
 .stat strong {
-    display: block;
-    font-size: 25px;
-    color: #bd7092;
+    display:block;
+    font-size:25px;
+    color:#bd7092;
 }
 
-.stat span {
-    font-size: 13px;
-}
+.stat span { font-size:13px; }
 
 .panel {
-    background: white;
-    padding: 20px;
-    border-radius: 22px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 12px #f0dce5;
+    background:white;
+    padding:20px;
+    border-radius:22px;
+    margin-bottom:20px;
+    box-shadow:0 3px 12px #f0dce5;
 }
 
-h2 {
-    color: #b45e82;
-    margin-top: 0;
-    font-size: 21px;
+h2 { color:#b45e82; margin-top:0; font-size:21px; }
+
+input,textarea,select {
+    width:100%;
+    padding:12px;
+    margin:7px 0 13px;
+    border:1px solid #efd1df;
+    border-radius:12px;
+    font-family:inherit;
+    font-size:14px;
+    background:#fffafd;
+    color:#594650;
 }
 
-input, textarea, select {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0 13px;
-    border: 1px solid #efd1df;
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 14px;
-    background: #fffafd;
-    color: #594650;
-}
-
-textarea {
-    resize: vertical;
-    min-height: 75px;
-}
+textarea { resize:vertical; min-height:75px; }
 
 label {
-    font-size: 14px;
-    color: #916276;
+    font-size:14px;
+    color:#916276;
 }
 
 button {
-    border: none;
-    border-radius: 12px;
-    padding: 10px 16px;
-    font-family: inherit;
-    cursor: pointer;
-    font-size: 14px;
+    border:none;
+    border-radius:12px;
+    padding:10px 16px;
+    font-family:inherit;
+    cursor:pointer;
+    font-size:14px;
 }
 
 .primary {
-    background: #d989ac;
-    color: white;
-    width: 100%;
-    padding: 13px;
+    background:#d989ac;
+    color:white;
+    width:100%;
+    padding:13px;
 }
 
-.primary:hover {
-    background: #c56f96;
+.primary:hover { background:#c56f96; }
+.primary:disabled { opacity:.6; cursor:not-allowed; }
+
+.type-select {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:15px 0;
 }
 
-.search-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+.type-btn {
+    padding:20px 10px;
+    border:2px solid #f1dce5;
+    background:#fffafd;
+    color:#916276;
+    border-radius:18px;
+    font-size:16px;
 }
 
-.search-row input {
-    flex: 2;
-    min-width: 150px;
+.type-btn.active {
+    border-color:#d989ac;
+    background:#fff0f5;
+    color:#a94e77;
 }
 
-.search-row select {
-    flex: 1;
-    min-width: 140px;
+.type-btn.found.active {
+    border-color:#9bbbe9;
+    background:#f0f5ff;
+    color:#5879a9;
+}
+
+.hidden { display:none !important; }
+
+.image-preview {
+    width:100%;
+    max-height:220px;
+    object-fit:contain;
+    border-radius:12px;
+    margin:5px 0 12px;
+    background:#fff0f5;
 }
 
 .items {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 16px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
 }
 
 .item {
-    background: white;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px #efdce4;
-    border: 1px solid #f6e5ed;
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 3px 12px #efdce4;
+    border:1px solid #f6e5ed;
 }
 
 .item img {
-    width: 100%;
-    height: 175px;
-    object-fit: cover;
-    background: #fff0f5;
+    width:100%;
+    height:175px;
+    object-fit:cover;
+    background:#fff0f5;
 }
 
-.item-content {
-    padding: 15px;
-}
-
-.item h3 {
-    color: #a94e77;
-    margin: 0 0 7px;
-}
-
-.item p {
-    font-size: 13px;
-    margin: 5px 0;
-    overflow-wrap: anywhere;
-}
+.item-content { padding:15px; }
+.item h3 { color:#a94e77; margin:0 0 7px; }
+.item p { font-size:13px; margin:5px 0; overflow-wrap:anywhere; }
 
 .status {
-    display: inline-block;
-    padding: 5px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin: 8px 0;
+    display:inline-block;
+    padding:5px 11px;
+    border-radius:20px;
+    font-size:12px;
+    margin:8px 0;
 }
 
-.searching {
-    background: #fff0c9;
-    color: #9b7628;
-}
-
-.found {
-    background: #dff3e6;
-    color: #42845a;
-}
-
-.returned {
-    background: #e9e0f8;
-    color: #7955a1;
-}
+.searching { background:#fff0c9; color:#9b7628; }
+.found { background:#dff3e6; color:#42845a; }
+.returned { background:#e9e0f8; color:#7955a1; }
 
 .actions {
-    display: flex;
-    gap: 7px;
-    margin-top: 12px;
+    display:flex;
+    gap:7px;
+    margin-top:12px;
 }
 
-.actions button {
-    flex: 1;
-    font-size: 12px;
-}
-
-.edit {
-    background: #e9dafa;
-    color: #76579b;
-}
-
-.delete {
-    background: #ffe0e6;
-    color: #b84f68;
-}
+.actions button { flex:1; font-size:12px; }
+.edit { background:#e9dafa; color:#76579b; }
+.delete { background:#ffe0e6; color:#b84f68; }
 
 .empty {
-    text-align: center;
-    color: #b58b9e;
-    padding: 35px;
-    grid-column: 1 / -1;
+    text-align:center;
+    color:#b58b9e;
+    padding:35px;
+    grid-column:1/-1;
 }
 
 #message {
-    text-align: center;
-    margin: 12px 0;
-    font-size: 14px;
+    text-align:center;
+    margin:12px 0;
+    font-size:14px;
 }
 
-@media(max-width: 500px) {
-    header h1 {
-        font-size: 27px;
-    }
+.search-row {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
 
-    .stats {
-        gap: 7px;
-    }
+.search-row input { flex:2; min-width:150px; }
+.search-row select { flex:1; min-width:140px; }
 
-    .stat {
-        padding: 14px 5px;
-    }
-
-    .stat strong {
-        font-size: 21px;
-    }
+@media(max-width:500px) {
+    header h1 { font-size:27px; }
+    .stats { gap:7px; }
+    .stat { padding:14px 5px; }
+    .stat strong { font-size:21px; }
 }
 </style>
 </head>
@@ -283,42 +254,73 @@ button {
     </div>
 
     <div class="panel">
-        <h2 id="formTitle">♡ แจ้งของหาย / แจ้งพบของ</h2>
+        <h2 id="formTitle">♡ แจ้งรายการสิ่งของ</h2>
+
+        <div class="type-select" id="typeSelect">
+            <button type="button" class="type-btn active"
+                id="lostBtn" onclick="selectType('lost')">
+                🔎<br>ฉันทำของหาย
+            </button>
+
+            <button type="button" class="type-btn found"
+                id="foundBtn" onclick="selectType('found')">
+                🎁<br>ฉันพบของหาย
+            </button>
+        </div>
 
         <form id="itemForm">
             <input type="hidden" id="editId">
+            <input type="hidden" id="reportType" value="lost">
 
             <label>ชื่อสิ่งของ</label>
-            <input id="item_name" required placeholder="เช่น กระเป๋าสตางค์">
+            <input id="item_name" required
+                placeholder="เช่น กระเป๋าสตางค์">
 
-            <label>รายละเอียด</label>
-            <textarea id="description" placeholder="บอกรายละเอียดของสิ่งของ"></textarea>
+            <label>รายละเอียดสิ่งของ</label>
+            <textarea id="description"
+                placeholder="บอกรายละเอียดของสิ่งของ เช่น สี ยี่ห้อ หรือลักษณะพิเศษ"></textarea>
 
-            <label>ชื่อเจ้าของ</label>
-            <input id="owner_name" placeholder="ชื่อผู้ทำของหาย">
+            <div id="lostFields">
+                <label>ชื่อผู้ทำของหาย</label>
+                <input id="owner_name"
+                    placeholder="กรอกชื่อผู้ทำของหาย">
+            </div>
 
-            <label>ชื่อผู้พบ</label>
-            <input id="finder_name" placeholder="ชื่อผู้พบสิ่งของ">
+            <div id="foundFields" class="hidden">
+                <label>ชื่อผู้พบสิ่งของ</label>
+                <input id="finder_name"
+                    placeholder="กรอกชื่อผู้พบสิ่งของ">
+            </div>
 
-            <label>ลิงก์รูปของที่หาย</label>
-            <input id="lost_image" type="url" placeholder="https://...">
+            <label id="imageLabel">แนบรูปสิ่งของ (ไม่บังคับ)</label>
+            <input type="file" id="imageFile"
+                accept="image/*">
 
-            <label>ลิงก์รูปของที่พบ</label>
-            <input id="found_image" type="url" placeholder="https://...">
+            <p style="font-size:12px;color:#b58b9e">
+                ♡ สามารถส่งข้อมูลได้แม้ไม่ได้แนบรูปภาพ
+            </p>
 
-            <label>สถานะ</label>
-            <select id="status">
-                <option value="searching">กำลังตามหา</option>
-                <option value="found">พบของแล้ว</option>
-                <option value="returned">คืนเจ้าของแล้ว</option>
-            </select>
+            <img id="imagePreview" class="image-preview hidden"
+                alt="ตัวอย่างรูปภาพ">
+
+            <div id="oldImageBox" class="hidden">
+                <p style="font-size:12px;color:#916276">
+                    รูปภาพปัจจุบัน
+                </p>
+                <img id="oldImage" class="image-preview" alt="รูปเดิม">
+                <button type="button" onclick="removeOldImage()"
+                    style="background:#ffe0e6;color:#b84f68;margin-bottom:12px">
+                    ลบรูปเดิม
+                </button>
+            </div>
 
             <button class="primary" type="submit" id="submitBtn">
-                + บันทึกรายการ
+                + ส่งข้อมูล
             </button>
 
             <button type="button" id="cancelBtn"
-                style="display:none;width:100%;margin-top:8px;background:#eee;color:#666;">
+                class="hidden"
+                style="width:100%;margin-top:8px;background:#eee;color:#666">
                 ยกเลิกการแก้ไข
             </button>
         </form>
@@ -333,10 +335,9 @@ button {
             <input id="search" placeholder="ค้นหาชื่อสิ่งของ...">
 
             <select id="filter">
-                <option value="">ทุกสถานะ</option>
-                <option value="searching">กำลังตามหา</option>
-                <option value="found">พบของแล้ว</option>
-                <option value="returned">คืนแล้ว</option>
+                <option value="">ทุกประเภท</option>
+                <option value="lost">แจ้งของหาย</option>
+                <option value="found">แจ้งพบของ</option>
             </select>
         </div>
 
@@ -353,29 +354,68 @@ button {
 // ===============================
 
 const SUPABASE_URL = 'https://dqizwdqurajfumsajtuo.supabase.co';
-
-const SUPABASE_KEY = 'sb_publishable_j9uFjcBfiQ_OBVIiV3pUZA_LTJr9wAH';
+const SUPABASE_KEY = 'sb_publishable_j9uFjcBfiQ_OBiV3pUZA_LTJr9wAH';
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
-// ===============================
-// VARIABLES
-// ===============================
+const BUCKET = 'lost-found-images';
 
 let allItems = [];
+let currentType = 'lost';
+let oldImageUrl = '';
+let deleteOldImage = false;
 
 const form = document.getElementById('itemForm');
 const itemsDiv = document.getElementById('items');
 const message = document.getElementById('message');
 
-const statusText = {
-    searching: 'กำลังตามหา',
-    found: 'พบของแล้ว',
-    returned: 'คืนเจ้าของแล้ว'
-};
+// ===============================
+// SELECT TYPE
+// ===============================
+
+function selectType(type) {
+    currentType = type;
+
+    document.getElementById('reportType').value = type;
+
+    document.getElementById('lostBtn').classList.toggle(
+        'active', type === 'lost'
+    );
+
+    document.getElementById('foundBtn').classList.toggle(
+        'active', type === 'found'
+    );
+
+    document.getElementById('lostFields').classList.toggle(
+        'hidden', type !== 'lost'
+    );
+
+    document.getElementById('foundFields').classList.toggle(
+        'hidden', type !== 'found'
+    );
+
+    document.getElementById('imageLabel').textContent =
+        type === 'lost'
+        ? 'แนบรูปของที่หาย (ไม่บังคับ)'
+        : 'แนบรูปของที่พบ (ไม่บังคับ)';
+
+    document.getElementById('formTitle').textContent =
+        type === 'lost'
+        ? '♡ แจ้งทำของหาย'
+        : '♡ แจ้งพบของหาย';
+}
+
+// ===============================
+// MESSAGE
+// ===============================
+
+function showMessage(text, color = '#b45e82') {
+    message.textContent = text;
+    message.style.color = color;
+}
 
 function escapeHTML(value) {
     return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -391,16 +431,56 @@ function validImage(value) {
     try {
         const url = new URL(value);
         return ['http:', 'https:'].includes(url.protocol)
-            ? escapeHTML(value)
+            ? value
             : '';
     } catch {
         return '';
     }
 }
 
-function showMessage(text, color = '#b45e82') {
-    message.textContent = text;
-    message.style.color = color;
+// ===============================
+// IMAGE PREVIEW
+// ===============================
+
+document.getElementById('imageFile').addEventListener(
+    'change', function() {
+        const file = this.files[0];
+        const preview = document.getElementById('imagePreview');
+
+        if (!file) {
+            preview.classList.add('hidden');
+            preview.src = '';
+            return;
+        }
+
+        if (!file.type.startsWith('image/')) {
+            showMessage('กรุณาเลือกไฟล์รูปภาพเท่านั้น', 'red');
+            this.value = '';
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            showMessage('รูปภาพต้องมีขนาดไม่เกิน 5 MB', 'red');
+            this.value = '';
+            return;
+        }
+
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove('hidden');
+        showMessage('');
+    }
+);
+
+// ===============================
+// REMOVE OLD IMAGE
+// ===============================
+
+function removeOldImage() {
+    deleteOldImage = true;
+    oldImageUrl = '';
+
+    document.getElementById('oldImageBox').classList.add('hidden');
+    showMessage('เลือกรูปใหม่หรือส่งโดยไม่มีรูปก็ได้ ♡');
 }
 
 // ===============================
@@ -408,30 +488,33 @@ function showMessage(text, color = '#b45e82') {
 // ===============================
 
 async function loadItems() {
-    itemsDiv.innerHTML = '<div class="empty">กำลังโหลดข้อมูล...</div>';
+    itemsDiv.innerHTML =
+        '<div class="empty">กำลังโหลดข้อมูล...</div>';
 
     const { data, error } = await db
         .from('lost_found')
-        .select('*');
+        .select('*')
+        .order('created_at', { ascending:false });
 
     if (error) {
-        itemsDiv.innerHTML = '<div class="empty">โหลดข้อมูลไม่สำเร็จ</div>';
+        itemsDiv.innerHTML =
+            '<div class="empty">โหลดข้อมูลไม่สำเร็จ</div>';
         showMessage(error.message, 'red');
         return;
     }
 
     allItems = data || [];
-
     updateStats();
     renderItems();
 }
 
 // ===============================
-// UPDATE STATISTICS
+// STATISTICS
 // ===============================
 
 function updateStats() {
-    document.getElementById('total').textContent = allItems.length;
+    document.getElementById('total').textContent =
+        allItems.length;
 
     document.getElementById('searchingCount').textContent =
         allItems.filter(x => x.status === 'searching').length;
@@ -441,7 +524,7 @@ function updateStats() {
 }
 
 // ===============================
-// SHOW ITEMS
+// DISPLAY ITEMS
 // ===============================
 
 function renderItems() {
@@ -456,8 +539,10 @@ function renderItems() {
             item.finder_name
         ].join(' ').toLowerCase();
 
+        const type = item.report_type || 'lost';
+
         return text.includes(keyword) &&
-            (!filter || item.status === filter);
+            (!filter || type === filter);
     });
 
     if (!filtered.length) {
@@ -467,45 +552,73 @@ function renderItems() {
     }
 
     itemsDiv.innerHTML = filtered.map(item => {
-        const image = validImage(item.lost_image || item.found_image);
+        const type = item.report_type || 'lost';
+
+        const image = validImage(
+            type === 'lost'
+            ? item.lost_image
+            : item.found_image
+        );
+
+        const title = type === 'lost'
+            ? '🔎 แจ้งของหาย'
+            : '🎁 แจ้งพบของ';
+
+        const person = type === 'lost'
+            ? 'ผู้ทำของหาย: ' + escapeHTML(item.owner_name || '-')
+            : 'ผู้พบสิ่งของ: ' + escapeHTML(item.finder_name || '-');
+
+        const statusText = {
+            searching:'กำลังตามหา',
+            found:'พบของแล้ว',
+            returned:'คืนเจ้าของแล้ว'
+        };
 
         return `
         <div class="item">
 
-            <img src="${image || 'https://placehold.co/600x400/fff0f5/bd7092?text=Lost+%26+Found'}"
-                 alt="รูปสิ่งของ"
-                 onerror="this.src='https://placehold.co/600x400/fff0f5/bd7092?text=No+Image'">
+            <img src="${escapeHTML(image || 'https://placehold.co/600x400/fff0f5/bd7092?text=No+Image')}"
+                alt="รูปสิ่งของ"
+                onerror="this.src='https://placehold.co/600x400/fff0f5/bd7092?text=No+Image'">
 
             <div class="item-content">
+
+                <p style="color:#b58b9e">${title}</p>
 
                 <h3>${escapeHTML(item.item_name)}</h3>
 
                 <p>${escapeHTML(item.description || '-')}</p>
 
-                <p>เจ้าของ: ${escapeHTML(item.owner_name || '-')}</p>
-
-                <p>ผู้พบ: ${escapeHTML(item.finder_name || '-')}</p>
+                <p>${person}</p>
 
                 <span class="status ${escapeHTML(item.status)}">
                     ${statusText[item.status] || 'ไม่ระบุสถานะ'}
                 </span>
 
-                <p style="font-size:12px;color:#aa8b9a;">
-                    ${item.found_image ? 'มีรูปสิ่งของที่พบ' : 'ยังไม่มีรูปสิ่งของที่พบ'}
-                </p>
-
                 <div class="actions">
+
                     <button class="edit"
-                        onclick="editItem('${item.id}')">✎ แก้ไข</button>
+                        onclick="editItem('${item.id}')">
+                        ✎ แก้ไข
+                    </button>
 
                     <button class="delete"
-                        onclick="deleteItem('${item.id}')">✕ ลบ</button>
+                        onclick="deleteItem('${item.id}')">
+                        ✕ ลบ
+                    </button>
+
                 </div>
 
-                <select onchange="changeStatus('${item.id}', this.value)">
-                    <option value="searching" ${item.status === 'searching' ? 'selected' : ''}>กำลังตามหา</option>
-                    <option value="found" ${item.status === 'found' ? 'selected' : ''}>พบของแล้ว</option>
-                    <option value="returned" ${item.status === 'returned' ? 'selected' : ''}>คืนเจ้าของแล้ว</option>
+                <select onchange="changeStatus('${item.id}',this.value)">
+                    <option value="searching" ${item.status === 'searching' ? 'selected' : ''}>
+                        กำลังตามหา
+                    </option>
+                    <option value="found" ${item.status === 'found' ? 'selected' : ''}>
+                        พบของแล้ว
+                    </option>
+                    <option value="returned" ${item.status === 'returned' ? 'selected' : ''}>
+                        คืนเจ้าของแล้ว
+                    </option>
                 </select>
 
             </div>
@@ -514,96 +627,155 @@ function renderItems() {
 }
 
 // ===============================
-// ADD / EDIT ITEM
+// UPLOAD IMAGE
+// ===============================
+
+async function uploadImage(file) {
+    const extension = file.name.split('.').pop().toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+
+    const path = Date.now() + '-' +
+        Math.random().toString(36).slice(2) +
+        '.' + extension;
+
+    const { error } = await db.storage
+        .from(BUCKET)
+        .upload(path, file, {
+            contentType:file.type,
+            upsert:false
+        });
+
+    if (error) throw error;
+
+    const { data } = db.storage
+        .from(BUCKET)
+        .getPublicUrl(path);
+
+    return data.publicUrl;
+}
+
+// ===============================
+// ADD / EDIT
 // ===============================
 
 form.addEventListener('submit', async function(e) {
     e.preventDefault();
 
     const id = document.getElementById('editId').value;
-
-    const item = {
-        item_name: document.getElementById('item_name').value.trim(),
-        description: document.getElementById('description').value.trim(),
-        owner_name: document.getElementById('owner_name').value.trim(),
-        finder_name: document.getElementById('finder_name').value.trim(),
-        lost_image: document.getElementById('lost_image').value.trim(),
-        found_image: document.getElementById('found_image').value.trim(),
-        status: document.getElementById('status').value
-    };
-
-    if (!item.item_name) {
-        showMessage('กรุณากรอกชื่อสิ่งของ', 'red');
-        return;
-    }
-
-    if (item.lost_image && !validImage(item.lost_image)) {
-        showMessage('ลิงก์รูปของที่หายไม่ถูกต้อง', 'red');
-        return;
-    }
-
-    if (item.found_image && !validImage(item.found_image)) {
-        showMessage('ลิงก์รูปของที่พบไม่ถูกต้อง', 'red');
-        return;
-    }
+    const type = currentType;
+    const file = document.getElementById('imageFile').files[0];
 
     const btn = document.getElementById('submitBtn');
+
     btn.disabled = true;
     btn.textContent = 'กำลังบันทึก...';
 
-    let result;
+    try {
+        let imageUrl = oldImageUrl;
 
-    if (id) {
-        result = await db
-            .from('lost_found')
-            .update(item)
-            .eq('id', id);
-    } else {
-        result = await db
-            .from('lost_found')
-            .insert([item]);
+        // Upload only when user selects a new image.
+        if (file) {
+            imageUrl = await uploadImage(file);
+        } else if (deleteOldImage) {
+            imageUrl = '';
+        }
+
+        const item = {
+            item_name:document.getElementById('item_name').value.trim(),
+            description:document.getElementById('description').value.trim(),
+            owner_name:type === 'lost'
+                ? document.getElementById('owner_name').value.trim()
+                : '',
+            finder_name:type === 'found'
+                ? document.getElementById('finder_name').value.trim()
+                : '',
+            lost_image:type === 'lost' ? imageUrl : '',
+            found_image:type === 'found' ? imageUrl : '',
+            report_type:type,
+            status:type === 'lost' ? 'searching' : 'found'
+        };
+
+        if (!item.item_name) {
+            showMessage('กรุณากรอกชื่อสิ่งของ', 'red');
+            return;
+        }
+
+        if (id) {
+            const { error } = await db
+                .from('lost_found')
+                .update(item)
+                .eq('id', id);
+
+            if (error) throw error;
+        } else {
+            const { error } = await db
+                .from('lost_found')
+                .insert([item]);
+
+            if (error) throw error;
+        }
+
+        showMessage(
+            id ? 'แก้ไขข้อมูลเรียบร้อย ♡' : 'ส่งข้อมูลเรียบร้อย ♡',
+            'green'
+        );
+
+        form.reset();
+        resetForm();
+        await loadItems();
+
+    } catch(error) {
+        showMessage('บันทึกไม่สำเร็จ: ' + error.message, 'red');
+
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'ส่งข้อมูล';
     }
-
-    btn.disabled = false;
-    btn.textContent = 'บันทึกรายการ';
-
-    if (result.error) {
-        showMessage('บันทึกไม่สำเร็จ: ' + result.error.message, 'red');
-        return;
-    }
-
-    showMessage(id ? 'แก้ไขข้อมูลเรียบร้อย ♡' : 'เพิ่มรายการเรียบร้อย ♡', 'green');
-
-    form.reset();
-    resetForm();
-
-    await loadItems();
 });
 
 // ===============================
-// EDIT ITEM
+// EDIT
 // ===============================
 
 function editItem(id) {
-    const item = allItems.find(x => x.id === id);
-
+    const item = allItems.find(x => String(x.id) === String(id));
     if (!item) return;
+
+    const type = item.report_type || 'lost';
+
+    currentType = type;
+    selectType(type);
 
     document.getElementById('editId').value = item.id;
     document.getElementById('item_name').value = item.item_name || '';
     document.getElementById('description').value = item.description || '';
     document.getElementById('owner_name').value = item.owner_name || '';
     document.getElementById('finder_name').value = item.finder_name || '';
-    document.getElementById('lost_image').value = item.lost_image || '';
-    document.getElementById('found_image').value = item.found_image || '';
-    document.getElementById('status').value = item.status || 'searching';
+
+    oldImageUrl = type === 'lost'
+        ? (item.lost_image || '')
+        : (item.found_image || '');
+
+    deleteOldImage = false;
+
+    document.getElementById('imageFile').value = '';
+    document.getElementById('imagePreview').classList.add('hidden');
+
+    if (oldImageUrl) {
+        document.getElementById('oldImage').src = oldImageUrl;
+        document.getElementById('oldImageBox').classList.remove('hidden');
+    } else {
+        document.getElementById('oldImageBox').classList.add('hidden');
+    }
 
     document.getElementById('formTitle').textContent = '♡ แก้ไขรายการ';
     document.getElementById('submitBtn').textContent = 'บันทึกการแก้ไข';
-    document.getElementById('cancelBtn').style.display = 'block';
+    document.getElementById('cancelBtn').classList.remove('hidden');
+
+    document.getElementById('typeSelect').classList.add('hidden');
 
     document.getElementById('formTitle').scrollIntoView({
-        behavior: 'smooth'
+        behavior:'smooth'
     });
 }
 
@@ -613,23 +785,29 @@ function editItem(id) {
 
 function resetForm() {
     document.getElementById('editId').value = '';
-    document.getElementById('formTitle').textContent = '♡ แจ้งของหาย / แจ้งพบของ';
-    document.getElementById('submitBtn').textContent = '+ บันทึกรายการ';
-    document.getElementById('cancelBtn').style.display = 'none';
+    document.getElementById('formTitle').textContent = '♡ แจ้งรายการสิ่งของ';
+    document.getElementById('submitBtn').textContent = '+ ส่งข้อมูล';
+
+    document.getElementById('cancelBtn').classList.add('hidden');
+    document.getElementById('typeSelect').classList.remove('hidden');
+
+    document.getElementById('oldImageBox').classList.add('hidden');
+    document.getElementById('imagePreview').classList.add('hidden');
+
+    oldImageUrl = '';
+    deleteOldImage = false;
+
+    selectType('lost');
 }
 
-// ===============================
-// CANCEL EDIT
-// ===============================
-
-document.getElementById('cancelBtn').addEventListener('click', function() {
+document.getElementById('cancelBtn').addEventListener('click',function() {
     form.reset();
     resetForm();
     showMessage('');
 });
 
 // ===============================
-// DELETE ITEM
+// DELETE
 // ===============================
 
 async function deleteItem(id) {
@@ -638,14 +816,14 @@ async function deleteItem(id) {
     const { error } = await db
         .from('lost_found')
         .delete()
-        .eq('id', id);
+        .eq('id',id);
 
     if (error) {
-        showMessage('ลบไม่สำเร็จ: ' + error.message, 'red');
+        showMessage('ลบไม่สำเร็จ: ' + error.message,'red');
         return;
     }
 
-    showMessage('ลบรายการเรียบร้อย ♡', 'green');
+    showMessage('ลบรายการเรียบร้อย ♡','green');
     await loadItems();
 }
 
@@ -653,19 +831,19 @@ async function deleteItem(id) {
 // CHANGE STATUS
 // ===============================
 
-async function changeStatus(id, status) {
+async function changeStatus(id,status) {
     const { error } = await db
         .from('lost_found')
-        .update({ status: status })
-        .eq('id', id);
+        .update({status:status})
+        .eq('id',id);
 
     if (error) {
-        showMessage('เปลี่ยนสถานะไม่สำเร็จ: ' + error.message, 'red');
+        showMessage('เปลี่ยนสถานะไม่สำเร็จ: ' + error.message,'red');
         await loadItems();
         return;
     }
 
-    showMessage('เปลี่ยนสถานะเรียบร้อย ♡', 'green');
+    showMessage('เปลี่ยนสถานะเรียบร้อย ♡','green');
     await loadItems();
 }
 
@@ -673,8 +851,8 @@ async function changeStatus(id, status) {
 // SEARCH & FILTER
 // ===============================
 
-document.getElementById('search').addEventListener('input', renderItems);
-document.getElementById('filter').addEventListener('change', renderItems);
+document.getElementById('search').addEventListener('input',renderItems);
+document.getElementById('filter').addEventListener('change',renderItems);
 
 // ===============================
 // START
